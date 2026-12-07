@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>May – Twilight Meadow</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Georgia", serif;
+  min-height: 100vh;
+  color: #f3ecea;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  padding: 60px 20px;
+
+  background: 
+    radial-gradient(circle at 50% 120%, rgba(40, 100, 60, 0.30) 0%, transparent 60%),
+    linear-gradient(
+      to bottom,
+      #060D08 0%,
+      #0A1810 25%,
+      #0F2318 55%,
+      #132E1C 75%,
+      #0D2420 100%
+    );
+
+  position: relative;
+  animation: fadeIn 2.8s ease-out forwards;
+  opacity: 0;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, transparent 35%, rgba(0,0,0,0.65) 100%);
+  z-index: 1;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(190, 230, 200, 1);
+  opacity: 0.5;
+  animation: twinkle linear infinite;
+  filter: drop-shadow(0 0 2px rgba(160, 220, 180, 0.9));
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.4); }
+}
+
+.clouds {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cloud {
+  position: absolute;
+  top: var(--top);
+  left: -40%;
+  width: var(--width);
+  height: var(--height);
+  background: rgba(40, 100, 60, 0.08);
+  border-radius: 50%;
+  filter: blur(90px);
+  animation: drift linear infinite;
+}
+
+@keyframes drift {
+  to { transform: translateX(160vw); }
+}
+
+.firefly {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: rgba(255, 240, 160, 0.9);
+  filter: drop-shadow(0 0 4px rgba(255, 230, 100, 1)) drop-shadow(0 0 8px rgba(255, 210, 80, 0.6));
+  animation: floatfly var(--duration) ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes floatfly {
+  0%   { opacity: 0; transform: translateY(0px) translateX(0px); }
+  20%  { opacity: var(--glow); }
+  50%  { opacity: var(--glow); transform: translateY(var(--fy)) translateX(var(--fx)); }
+  80%  { opacity: var(--glow); }
+  100% { opacity: 0; transform: translateY(0px) translateX(0px); }
+}
+
+.seed {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: rgba(240, 235, 255, 0.7);
+  filter: drop-shadow(0 0 3px rgba(200, 190, 255, 0.8));
+  animation: seedfloat var(--duration) linear infinite;
+  opacity: 0;
+}
+
+@keyframes seedfloat {
+  0%   { opacity: 0; transform: translate(0, 0); }
+  15%  { opacity: 0.7; }
+  85%  { opacity: 0.5; }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)); }
+}
+
+.card {
+  background: rgba(255, 248, 232, 0.78);
+  backdrop-filter: blur(24px);
+  padding: 46px 46px;
+  border-radius: 26px;
+  box-shadow:
+    inset 0 0 70px rgba(220, 190, 120, 0.9),
+    0 0 70px rgba(220, 190, 120, 0.7),
+    0 8px 200px rgba(225, 225, 225, 0.3);
+  border: 1px solid rgba(210, 185, 120, 0.50);
+  text-align: center;
+  max-width: 650px;
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 2;
+  max-height: 215px;
+  overflow: hidden;
+  transition: max-height 5s ease;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 34px;
+  color: #000000;
+  text-shadow:
+    0 0 8px rgba(180, 150, 80, 0.3),
+    0 2px 8px rgba(0,0,0,0.5);
+}
+
+.intro-heading {
+  font-family: "Georgia", serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 24px;
+  color: #000000;
+  text-align: left;
+  margin: 50px 0 30px 0;
+  line-height: 1.5;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.5), 0 0 20px #000000;
+}
+
+.signature {
+  font-family: "Georgia", serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 20px;
+  color: #000000;
+  text-align: right;
+  margin-top: 25px;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.5), 0 0 20px #000000;
+}
+
+button {
+  background: linear-gradient(135deg, #060D08, #1A4025);
+  border: none;
+  color: #e0f5e8;
+  padding: 14px 26px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 30px;
+
+  box-shadow:
+    0 0 10px rgba(100, 90, 180, 0.3),
+    0 8px 22px rgba(0,0,0,0.5);
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+button:hover {
+  transform: scale(1.04);
+  box-shadow:
+    0 0 16px rgba(140, 130, 220, 0.45),
+    0 10px 26px rgba(0,0,0,0.6);
+}
+
+#letter {
+  display: none;
+  margin-top: 24px;
+  text-align: left;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #000000;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.2), 0 0 20px #000000;
+}
+
+blockquote {
+  border-left: 3px solid rgba(0, 0, 0, 0.5);
+  margin: 24px 0;
+  padding: 4px 20px;
+  font-style: italic;
+  color: rgba(0, 0, 0, 0.75);
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+audio { display: none; }
+
+</style>
+</head>
+
+<body>
+
+<div class="snow"></div>
+<div class="clouds"></div>
+
+<div class="card">
+  <h2>A Thousand Farewells</h2>
+  <button id="openBtn">Open</button>
+
+  <div id="letter">
+    <h2 class="intro-heading">To You — My Most Beautiful Becoming,</h2>
+
+	<p>I was sitting in church earlier this week, not doing anything particularly special — just present, just quiet, just trying to be still for a little while in the middle of everything life has been lately — when something stopped me mid-thought.
+</p><br>
+	<p>There was a man a few rows ahead of me. Middle-aged. The kind of steady that only comes from having lived through enough to know that steadiness is a choice, not a feeling. He was sitting beside a woman — a couple, I'm almost certain — and there was something in the way they existed next to each other that I couldn't quite name at first. Like two people who had long since stopped needing to prove anything to each other and had simply settled into the quiet comfort of being known.
+</p><br>
+	<p>During the peace be with you, they both turned around, found me, and smiled.
+</p><br>
+	<p>And I smiled back.
+</p><br>
+	<p>But after that — long after the moment had passed — I couldn't stop thinking about them.
+</p><br>
+	<p>“How many times have they forgiven each other?”
+</p><br>
+	<p>How many times have they looked at each other during a difficult season and thought — this is hard, this is not what I imagined, this is not the version of you I thought I was choosing — and stayed anyway?
+</p><br>
+	<p>How many versions of each other have they had to grieve quietly, without making a big thing of it, just to keep showing up for who the other person was becoming?
+</p><br>
+	<p>How many funerals have they attended — together, for each other — without ever once walking away?
+</p><br>
+	<p>And just like that, something clicked into place. Something I had felt for a long time but hadn't quite been able to put into words until that moment.
+</p><br>
+	<p>To love someone long term is to attend a thousand funerals of who they used to be.
+</p><br>
+	<p>I've been sitting with that idea all week, turning it over, looking at it from different angles. And the more I think about it, the more I believe it's one of the truest things I've ever stumbled into.
+</p><br>
+	<p>People don't stay the same. Not really. Not in any deep or meaningful sense. The person you love will grow, and heal, and fail, and change — sometimes in ways you expected, but more often in ways that surprise you. There will be moments where you look at them and catch a glimpse of someone unfamiliar. A version that is more guarded than before, or more open. More certain or more lost. More tender in places you didn't expect, and harder in places you thought would always stay soft.
+</p><br>
+	<p>And love — real love — asks you to grieve the versions that are gone without punishing the person for growing past them.
+</p><br>
+	<p>It asks you to lay flowers at the grave of who they used to be, and then turn around and choose who's standing in front of you now.
+</p>
+
+<blockquote>I stay, even as I keep losing pieces of the version of you I first fell for.</blockquote>
+
+	<p>That's not a sad thing, even though it sounds like one. It's actually one of the most beautiful parts of loving someone for a long time — the fact that you get to know so many versions of them. The fact that your love isn't frozen in a single moment, but alive and moving and adapting right alongside the person you chose.
+</p><br>
+	<p>And when I think about that — when I really sit with it — I think about us.
+</p><br>
+	<p>I think about this past year. About how much has happened in it, about how many moments felt bigger than they needed to, about how many times the distance turned something small into something that felt enormous. And I think about how we've handled all of it together.
+</p><br>
+	<p>The misunderstandings. The ones that started with something simple — a message that came out wrong, a silence that was misread, a tone that didn't translate across the miles — and somehow grew into something much heavier before either of us fully understood what had happened.
+</p><br>
+	<p>The arguments that weren't really about what they seemed to be about. Because so many of them weren't about the thing we were saying. They were about missing each other. They were about the particular kind of ache that comes with loving someone who isn't physically there — where you want them so much, and the want becomes frustration, and the frustration becomes friction, and suddenly you're both in the middle of something neither of you actually wanted to start.
+</p><br>
+	<p>The small things that became big things. Not because they were actually big — but because we were tired, or lonely, or just struggling with the weight of the distance in a way we couldn't always articulate clearly.
+</p><br>
+	<p>And every single time — every single time — we talked it through.
+</p><br>
+	<p>We didn't let things fester. We didn't give up and go quiet and hope it would fix itself on its own. We sat with the discomfort, and we asked the hard questions, and we were honest with each other even when honesty was uncomfortable. We asked each other what we needed. We asked what we could do differently next time. We made space for the other person's hurt without making it a competition.
+</p><br>
+	<p>That is not something a lot of people know how to do. And I don't think we always knew how to do it either — I think we learned it. Slowly, through the trying and failing and trying again. Through the moments where we got it wrong and then chose to come back and get it right.
+</p><br>
+	<p>This distance — as hard as it is, as much as it takes from us — has taught us how to communicate in a way that I genuinely believe a lot of couples never learn. It has forced us to say the things we might have otherwise just let sit. It has forced us to be intentional about checking in, about naming what we feel, about not assuming the other person knows what's going on inside us.
+</p><br>
+	<p>It has made us better at this. And I think that matters more than most people realize.
+</p><br>
+	<p>But here is what I've been thinking about most.
+</p><br>
+	<p>It's not just that we've been through a lot. It's that we've been through a lot and we've both changed because of it. We are not the same people we were when we started. Not even close. And I don't mean that in a heavy way — I mean it in the way that feels like growth. Like becoming. Like something that was always in us being drawn out slowly by the experience of loving each other through hard things.
+</p><br>
+	<p>I have changed because of you. Because of what it has required of me to love you well across this distance. Because of the moments where I had to look at myself honestly and ask whether I was showing up the way you deserved. Because of the times you held a mirror up to parts of me that needed work, not by demanding anything, but just by being someone worth becoming better for.
+</p><br>
+	<p>And you have changed too. I see it. Even from here, even through a screen, I see it in the way you carry yourself now. In the way you've grown into the life you're building there — quietly, steadily, without making a fuss about how hard it actually is.
+</p><br>
+	<p>And I have had to learn to love the new versions of you as they come. Not compare them to who you were. Not hold onto what felt familiar. Just open my hands and receive whoever you are becoming, and trust that this person — every new version, every evolved form — is still mine to love, and still worth knowing.
+</p>
+
+<blockquote>You have to lay flowers at the grave of who they used to be.</blockquote>
+
+	<p>There is always space here. I want you to know that. There is space for you to change, to grow, to fail, to figure things out. Space for doubt and for certainty and for everything in between. Space for the versions of you that are still being formed — the ones neither of us can fully see yet — because I am not loving a fixed version of you. I am loving you in motion. And I plan to keep doing that for a long time.
+</p><br>
+	<p>Love is not one story.
+</p><br>
+	<p>It is a thousand small farewells to who we used to be.
+</p><br>
+	<p>And I have said goodbye to so many versions of you already — and I have loved every single one. The version of you that I first met, nervous and certain at the same time in a way that I found so quietly beautiful. The version that showed up through the difficult seasons, a little more guarded but still here. The version that is living alone in a country that is still learning to feel like home. The version that wakes up and goes to work and goes to school and carries her family in her heart all at once and still finds a way to show up for this, for us, for me.
+</p><br>
+	<p>I have loved all of them.
+</p><br>
+	<p>And I am not afraid of whoever comes next.
+</p><br>
+	<p>That couple at church — I don't know their story. I don't know what seasons they've survived together, or how many times they came close to walking away, or how many quiet nights one of them had to choose to stay when it would have been easier not to. I don't know the details of their thousand funerals, the versions of each other they've had to grieve and release and make peace with.
+</p><br>
+	<p>But I saw the way they looked at each other during something as simple as a peace be with you, and it told me everything I needed to know.
+</p><br>
+	<p>They had been through enough to know that love is a choice you make not once, but constantly. And they were still making it.
+</p><br>
+	<p>I want that to be us someday.
+</p><br>
+	<p>I want us to be that couple — decades from now, in some ordinary moment, turning to each other and smiling in the easy way that only comes from having chosen each other through all of it. Through the distance and the growing and the changing and the hard seasons and the quiet ones. Through the thousand versions of each other we'll have loved and grieved and loved again.
+</p><br>
+	<p>And I don't think that's just a hope anymore.
+</p><br>
+	<p>I think we're already building it.
+</p><br>
+	<p>I think we've been building it this whole time — not in the grand gestures, but in the small ones. In the conversations we chose to have instead of letting things sit. In the apologies that weren't easy. In the patience we extended to each other on the days when patience was the hardest thing to give. In the simple fact that we are still here, still choosing, still showing up for each other across everything that tries to make that difficult.
+</p><br>
+	<p>I am so proud of us baba.
+</p><br>
+	<p>Not because it's been easy.<br>
+Because it hasn't been. And we stayed anyway.<br>
+Because we've attended each other's funerals and never once let go.<br>
+Because every time something tried to pull us apart, we chose to understand each other instead.
+</p><br>
+	<p>And I am proud of you — separately, on your own — for everything you are carrying right now. For the life you are building there, step by step, even when it is exhausting. Even when it is lonely. Even when the weight of doing so much on your own at twenty years old feels like more than one person should have to hold.
+</p><br>
+	<p>You are doing something remarkable. I hope you know that. I hope on the days when it doesn't feel that way, you can come back to this and remember that someone who loves you sees it clearly.
+</p><br>
+	<p>Happy first of May.
+</p><br>
+	<p>Here's to a thousand more versions of you to love.
+</p><br>
+	<p>And here's to us — still choosing, still here, still becoming.
+</p><br>
+
+
+    <p class="signature">Loving Who You Were, <br>Who You Are, And Who You're Becoming,<br>King</p>
+  </div>
+
+  <audio id="song" src="may1st.mp3" loop></audio>
+  <audio id="waves" src="wave.mp3" loop></audio>
+</div>
+
+<script>
+for (let i = 0; i < 120; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  const size = 0.8 + Math.random() * 1.8;
+  star.style.width = star.style.height = size + 'px';
+  star.style.animationDuration = (3 + Math.random() * 4) + 's';
+  star.style.animationDelay = Math.random() * 6 + 's';
+  document.querySelector('.snow').appendChild(star);
+}
+
+for (let i = 0; i < 5; i++) {
+  const cloud = document.createElement("div");
+  cloud.className = "cloud";
+  cloud.style.setProperty("--top", 10 + Math.random() * 55 + "%");
+  cloud.style.setProperty("--width", 350 + Math.random() * 500 + "px");
+  cloud.style.setProperty("--height", 160 + Math.random() * 240 + "px");
+  cloud.style.animationDuration = 50 + Math.random() * 50 + "s";
+  cloud.style.animationDelay = -Math.random() * 200 + "s";
+  document.querySelector(".clouds").appendChild(cloud);
+}
+
+for (let i = 0; i < 50; i++) {
+  const ff = document.createElement('div');
+  ff.className = 'firefly';
+  ff.style.left = Math.random() * 100 + '%';
+  ff.style.top = 30 + Math.random() * 60 + '%';
+  const size = 2 + Math.random() * 3;
+  ff.style.setProperty('--size', size + 'px');
+  ff.style.setProperty('--glow', 0.5 + Math.random() * 0.5);
+  ff.style.setProperty('--fx', (-40 + Math.random() * 80) + 'px');
+  ff.style.setProperty('--fy', (-40 + Math.random() * 80) + 'px');
+  ff.style.setProperty('--duration', (4 + Math.random() * 6) + 's');
+  ff.style.animationDelay = -Math.random() * 10 + 's';
+  document.querySelector('.snow').appendChild(ff);
+}
+
+for (let i = 0; i < 22; i++) {
+  const seed = document.createElement('div');
+  seed.className = 'seed';
+  seed.style.setProperty('--top', 10 + Math.random() * 80 + '%');
+  seed.style.setProperty('--left', Math.random() * 100 + '%');
+  seed.style.setProperty('--tx', (30 + Math.random() * 80) + 'px');
+  seed.style.setProperty('--ty', (-60 + Math.random() * 120) + 'px');
+  seed.style.setProperty('--duration', (10 + Math.random() * 14) + 's');
+  seed.style.animationDelay = -Math.random() * 20 + 's';
+  document.querySelector('.snow').appendChild(seed);
+}
+
+const btn = document.getElementById("openBtn");
+const letter = document.getElementById("letter");
+const song = document.getElementById("song");
+const waves = document.getElementById("waves");
+
+btn.addEventListener("click", () => {
+  letter.style.display = "block";
+  btn.parentElement.style.maxHeight = btn.parentElement.scrollHeight + "px";
+  song.volume = 0.10; song.play();
+  waves.volume = 0.55; waves.play();
+  btn.style.display = "none";
+});
+
+</script>
+
+</body>
+</html>
